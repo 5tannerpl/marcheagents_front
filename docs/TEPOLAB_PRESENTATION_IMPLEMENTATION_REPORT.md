@@ -10,31 +10,31 @@
 
 ## Implementation and files
 
-| File | Change |
-| --- | --- |
-| `src/app/router.tsx` | Public, lazy-loaded `/tepolab` route alongside the existing routes |
-| `src/components/platform/PlatformHeader.tsx` | TepoLab entry in each menu; tablet widths use the existing collapsible menu |
-| `src/pages/LandingPage.tsx` | Complementary AOB and TepoLab product cards; existing agent content retained |
-| `src/features/tepolab/TepoLabPage.tsx` | Six presentation sections, lifecycle loop, CTAs and route metadata |
-| `src/features/tepolab/ExperimentLab.tsx` | Native radio group, change/config panels, paired metric bars and scripted Evaluation Agent reports |
-| `src/features/tepolab/experiments.ts` | Local typed fixtures, baseline, formatting and calculated deltas/chart widths |
-| `src/features/tepolab/tepolab.css` | Scoped dark/violet styling, responsive layouts, visible focus and reduced-motion behavior |
-| `src/features/tepolab/experiments.test.ts` | Fixture isolation, exact metric changes, direction and comparison scale tests |
-| `e2e/tepolab.spec.ts` | Public browser, navigation, keyboard, CTA, scenario and auth-boundary regression tests |
-| `README.md`, this report | Public route and release documentation |
+| File                                         | Change                                                                                             |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `src/app/router.tsx`                         | Public, lazy-loaded `/tepolab` route alongside the existing routes                                 |
+| `src/components/platform/PlatformHeader.tsx` | TepoLab entry in each menu; tablet widths use the existing collapsible menu                        |
+| `src/pages/LandingPage.tsx`                  | Complementary AOB and TepoLab product cards; existing agent content retained                       |
+| `src/features/tepolab/TepoLabPage.tsx`       | Six presentation sections, lifecycle loop, CTAs and route metadata                                 |
+| `src/features/tepolab/ExperimentLab.tsx`     | Native radio group, change/config panels, paired metric bars and scripted Evaluation Agent reports |
+| `src/features/tepolab/experiments.ts`        | Local typed fixtures, baseline, formatting and calculated deltas/chart widths                      |
+| `src/features/tepolab/tepolab.css`           | Scoped dark/violet styling, responsive layouts, visible focus and reduced-motion behavior          |
+| `src/features/tepolab/experiments.test.ts`   | Fixture isolation, exact metric changes, direction and comparison scale tests                      |
+| `e2e/tepolab.spec.ts`                        | Public browser, navigation, keyboard, CTA, scenario and auth-boundary regression tests             |
+| `README.md`, this report                     | Public route and release documentation                                                             |
 
 The page reuses the site's layout, platform navigation, contact page, typography, slate palette and icon library. The workspace holds only the selected scenario in React state; configuration, bars and report all render from that selection. Success is compared in percentage points; latency and USD estimates use relative differences, rounded to the nearest percent. Bars share fixed scales per metric across all scenarios, and readable values and direction labels convey the same information without colour. The report separates illustrative outcomes from hypothetical causes and the proposed next experiment. Planned product capabilities are explicitly marked. No new dependencies, environment variables, network calls or backend resources are needed for the preview itself.
 
 ## Verification
 
-| Command or check | Actual result |
-| --- | --- |
-| `npm test` | 73 passed across 12 Vitest files |
-| `npm run lint` | Exit 0; one existing fast-refresh warning in the unchanged AOB auth gate |
-| `npm run build` (without `VITE_AOB_DASHBOARD_MOCK`) | Passed; final `dist` is the production build. Lazy TepoLab assets are 5.29 kB JS and 2.73 kB CSS gzipped |
-| `npm run test:e2e -- e2e/tepolab.spec.ts e2e/demo.spec.ts --workers=2` (production build) | 26 passed on desktop and mobile, including public direct load/reload, CTA focus and navigation, scenario switching, report consistency, and the AOB signed-out gate/login redirect using intercepted responses |
-| `npm run test:e2e -- --workers=2` (mock-enabled build) | 29 passed, 3 skipped. Two login-gate tests require the production adapter and passed above. The existing mobile AOB run test was skipped by its setup guard in this pass; its isolated rerun (`npm run test:e2e -- --project=mobile --grep 'starting a run' --workers=1`) passed. The production build was then restored |
-| Local Chromium layout inspection | No horizontal overflow at 320, 412, 768 or 1,440 CSS pixels. No browser errors during the production direct-route and CTA tests |
+| Command or check                                                                          | Actual result                                                                                                                                                                                                                                                                                                            |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm test`                                                                                | 73 passed across 12 Vitest files                                                                                                                                                                                                                                                                                         |
+| `npm run lint`                                                                            | Exit 0; one existing fast-refresh warning in the unchanged AOB auth gate                                                                                                                                                                                                                                                 |
+| `npm run build` (without `VITE_AOB_DASHBOARD_MOCK`)                                       | Passed; final `dist` is the production build. Lazy TepoLab assets are 5.29 kB JS and 2.73 kB CSS gzipped                                                                                                                                                                                                                 |
+| `npm run test:e2e -- e2e/tepolab.spec.ts e2e/demo.spec.ts --workers=2` (production build) | 26 passed on desktop and mobile, including public direct load/reload, CTA focus and navigation, scenario switching, report consistency, and the AOB signed-out gate/login redirect using intercepted responses                                                                                                           |
+| `npm run test:e2e -- --workers=2` (mock-enabled build)                                    | 29 passed, 3 skipped. Two login-gate tests require the production adapter and passed above. The existing mobile AOB run test was skipped by its setup guard in this pass; its isolated rerun (`npm run test:e2e -- --project=mobile --grep 'starting a run' --workers=1`) passed. The production build was then restored |
+| Local Chromium layout inspection                                                          | No horizontal overflow at 320, 412, 768 or 1,440 CSS pixels. No browser errors during the production direct-route and CTA tests                                                                                                                                                                                          |
 
 Screenshots from the local production build are in the session artifacts: `tepolab-desktop.png`, `tepolab-mobile.png`, `tepolab-lab-desktop.png` and `tepolab-lab-mobile.png`.
 
@@ -53,3 +53,5 @@ Screenshots from the local production build are in the session artifacts: `tepol
 - Real Auth0 sign-in and Web3Forms delivery are not exercised by local tests. No Cloudflare preview or production deployment was initiated; hosted direct-route behavior and project settings still need the authorized preview smoke test.
 
 **Readiness: READY WITH LIMITATIONS.** No local release blocker was found. Hosted verification and production approval are outstanding.
+
+upload to new branch
