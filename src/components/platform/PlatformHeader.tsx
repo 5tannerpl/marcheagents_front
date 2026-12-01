@@ -8,6 +8,7 @@ const navItems = [
   { to: '/features/email-support/demo', label: 'Email Agent Demo', end: false },
   { to: '/features/email-support/data-protection', label: 'Data Protection', end: false },
   { to: '/app/features/email-support', label: 'Agent OPS Demo', end: false },
+  { to: '/tepolab', label: 'TepoLab', end: true },
   { to: '/contact', label: 'Contact Us', end: false },
 ];
 
@@ -41,7 +42,7 @@ export function PlatformHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {navItems.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end} className={linkClass}>
               {item.label}
@@ -51,7 +52,7 @@ export function PlatformHeader() {
 
         <button
           type="button"
-          className="rounded-md p-2 text-slate-300 hover:bg-slate-800 md:hidden"
+          className="rounded-md p-2 text-slate-300 hover:bg-slate-800 lg:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -61,7 +62,7 @@ export function PlatformHeader() {
       </div>
 
       {open && (
-        <nav className="border-t border-slate-800 px-4 pb-3 pt-2 md:hidden" aria-label="Mobile">
+        <nav className="border-t border-slate-800 px-4 pb-3 pt-2 lg:hidden" aria-label="Mobile">
           <div className="flex flex-col gap-1">
             {navItems.map((item) => (
               <NavLink

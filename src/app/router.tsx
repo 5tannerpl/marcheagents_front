@@ -15,6 +15,13 @@ export const router = createBrowserRouter([
     element: <App />,
     children: [
       { index: true, element: <LandingPage /> },
+      {
+        path: 'tepolab',
+        lazy: async () => {
+          const { TepoLabPage } = await import('../features/tepolab/TepoLabPage');
+          return { Component: TepoLabPage };
+        },
+      },
       { path: 'features', element: <FeatureCatalogPage /> },
       { path: 'features/:featureId', element: <FeatureOverviewPage /> },
       { path: 'features/email-support/demo', element: <PublicDemoPage /> },

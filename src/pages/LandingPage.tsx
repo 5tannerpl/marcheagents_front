@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import {
+  Activity,
   ArrowRight,
   Eye,
   FileSearch,
+  FlaskConical,
   Mail,
   ScrollText,
   ShieldCheck,
@@ -94,6 +96,36 @@ export function LandingPage() {
                 See How It Works
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="products" className="border-t border-slate-800/70">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+          <h2 id="products" className="text-2xl font-bold text-white">Products</h2>
+          <p className="mt-2 text-slate-400">Observe agent execution. Improve what you ship next.</p>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <article className="flex flex-col items-start rounded-xl border border-brand-700/50 bg-slate-900 p-6">
+              <Activity className="size-6 text-brand-300" aria-hidden />
+              <h3 className="mt-4 text-lg font-semibold text-white">AOB &mdash; Agent Ops Board</h3>
+              <p className="mt-1 text-sm font-medium text-brand-300">Agent Runtime &amp; Observability</p>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">Monitor, understand and manage AI agent execution across cloud and private infrastructure.</p>
+              <Link to="/app/agent-ops" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-300 hover:text-brand-200">
+                Open Agent Ops Board <ArrowRight className="size-4" aria-hidden />
+              </Link>
+            </article>
+            <article className="flex flex-col items-start rounded-xl border border-violet-500/40 bg-slate-900 p-6">
+              <div className="flex w-full items-center justify-between gap-3">
+                <FlaskConical className="size-6 text-violet-300" aria-hidden />
+                <span className="rounded-full border border-violet-400/40 px-2.5 py-0.5 text-xs font-semibold text-violet-200">Product Preview</span>
+              </div>
+              <h3 className="mt-4 text-lg font-semibold text-white">TepoLab &mdash; Agent Change Intelligence</h3>
+              <p className="mt-1 text-sm font-medium text-violet-300">Experimentation &amp; Continuous Optimisation</p>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">Track engineering changes, measure their impact and discover what to optimise next.</p>
+              <Link to="/tepolab" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-violet-300 hover:text-violet-200">
+                Explore TepoLab <ArrowRight className="size-4" aria-hidden />
+              </Link>
+            </article>
           </div>
         </div>
       </section>
