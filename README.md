@@ -28,7 +28,7 @@ story)** — see
 | `/features/email-support/demo` | Five-step interactive demo (synthetic data) |
 | `/features/email-support/data-protection` | Data Protection: 10 simulated scenarios, run individually |
 | `/contact` | Contact form (submits via Web3Forms to info@marcheagents.com) |
-| `/tepolab` | Public TepoLab Product Preview: three illustrative change experiments, no live agent execution |
+| `/tepolab` | TepoLab presentation and experiment lab: three illustrative change experiments, no live agent execution |
 | `/app/features/email-support`, `/app/*` | Live AI Agent Operations Demo intro (live access arrives in Phase 3+) |
 | `/app/agent-ops` | Agent Ops Board Live Dashboard (React port of the AOB Streamlit Live GPU demo). Production uses the authenticated MarcheAgents BFF; development/test builds can explicitly use the labelled simulator with `VITE_AOB_DASHBOARD_MOCK=1` |
 | `/demo`, `/demo/security` | Legacy compatibility redirects |

@@ -4,11 +4,10 @@ import { Menu, X } from 'lucide-react';
 
 const navItems = [
   { to: '/', label: 'Home', end: true },
+  { to: '/tepolab', label: 'TepoLab', end: true },
   { to: '/features', label: 'Agent Catalog', end: false },
-  { to: '/features/email-support/demo', label: 'Email Agent Demo', end: false },
   { to: '/features/email-support/data-protection', label: 'Data Protection', end: false },
   { to: '/app/features/email-support', label: 'Agent OPS Demo', end: false },
-  { to: '/tepolab', label: 'TepoLab', end: true },
   { to: '/contact', label: 'Contact Us', end: false },
 ];
 

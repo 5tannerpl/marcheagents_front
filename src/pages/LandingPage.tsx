@@ -5,13 +5,36 @@ import {
   Eye,
   FileSearch,
   FlaskConical,
+  Inbox,
   Mail,
+  MessageSquare,
   ScrollText,
   ShieldCheck,
   UserCheck,
 } from 'lucide-react';
 import { featureRegistry } from '../features/registry';
 import { FeatureCard } from '../components/platform/FeatureCard';
+
+const emailWorkflows = [
+  {
+    icon: Inbox,
+    title: 'Intelligent Email Automation',
+    description:
+      'Use email workflow automation to classify incoming messages, sort requests by intent and split multi-issue threads into separate cases for your team.',
+  },
+  {
+    icon: Mail,
+    title: 'AI Email Agent',
+    description:
+      'An AI email agent connects related project threads and drafts context-aware replies using information the current user is permitted to access. Your team reviews every draft before sending.',
+  },
+  {
+    icon: MessageSquare,
+    title: 'AI Customer Agent',
+    description:
+      'Give your customer support team a head start on routine enquiries and route urgent or complex cases to staff for follow-up. Keep people in control of customer replies.',
+  },
+];
 
 const capabilities = [
   {
@@ -72,14 +95,13 @@ export function LandingPage() {
               Hundreds of Emails. Zero Chaos. Already Taken Care Of.
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">
-              From incoming messages to prioritised actions — MarcheAgent will
-              classify, organise, connect related projects, escalate urgent
-              issues, and prepare every follow-up. AI agents and workflow
-              automation solutions{' '}
-              <span className="font-semibold text-brand-300">
-                for businesses across Australia, the USA, the UK and Europe
-              </span>{' '}
-              — so your team can focus on what matters most.
+              From incoming client threads to prioritised actions, MarcheAgent's{' '}
+              <strong className="font-semibold text-brand-300">email automation</strong>{' '}
+              helps classify and organise enquiries, flag urgent cases and draft
+              replies for review. Designed for teams in Sydney, Melbourne,
+              Brisbane and across Australia, as well as in the UK, US and
+              Europe, it helps your team spend less time sorting email and more
+              time on work that needs their judgement.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
               <Link
@@ -100,6 +122,26 @@ export function LandingPage() {
         </div>
       </section>
 
+      <section aria-labelledby="email-workflows" className="border-t border-slate-800/70">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+          <h2 id="email-workflows" className="text-2xl font-bold text-white">
+            Email Automation for Customer Operations
+          </h2>
+          <p className="mt-2 text-slate-400">
+            From inbox triage to reviewable replies and clear hand-offs.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {emailWorkflows.map(({ icon: Icon, title, description }) => (
+              <article key={title} className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+                <Icon className="h-6 w-6 text-brand-300" aria-hidden />
+                <h3 className="mt-3 font-semibold text-white">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="products" className="border-t border-slate-800/70">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
           <h2 id="products" className="text-2xl font-bold text-white">Products</h2>
@@ -115,10 +157,7 @@ export function LandingPage() {
               </Link>
             </article>
             <article className="flex flex-col items-start rounded-xl border border-violet-500/40 bg-slate-900 p-6">
-              <div className="flex w-full items-center justify-between gap-3">
-                <FlaskConical className="size-6 text-violet-300" aria-hidden />
-                <span className="rounded-full border border-violet-400/40 px-2.5 py-0.5 text-xs font-semibold text-violet-200">Product Preview</span>
-              </div>
+              <FlaskConical className="size-6 text-violet-300" aria-hidden />
               <h3 className="mt-4 text-lg font-semibold text-white">TepoLab &mdash; Agent Change Intelligence</h3>
               <p className="mt-1 text-sm font-medium text-violet-300">Experimentation &amp; Continuous Optimisation</p>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">Track engineering changes, measure their impact and discover what to optimise next.</p>
@@ -169,6 +208,30 @@ export function LandingPage() {
           </div>
         </section>
       )}
+
+      <section aria-labelledby="australian-enterprises" className="border-t border-slate-800/70">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+          <div className="rounded-xl border border-brand-700/50 bg-slate-900 p-6 sm:p-8">
+            <ShieldCheck className="h-6 w-6 text-brand-300" aria-hidden />
+            <h2 id="australian-enterprises" className="mt-3 text-2xl font-bold text-white">
+              Built for Australian Enterprise Workflows
+            </h2>
+            <p className="mt-3 max-w-3xl leading-relaxed text-slate-300">
+              For customer operations teams in Sydney, Melbourne, Perth and
+              Brisbane, access controls and audit trails make it easier to
+              see what information an agent used and why. Explore how the
+              demo limits access to records as you assess your organisation's
+              obligations under the Australian Privacy Principles (APPs).
+            </p>
+            <Link
+              to="/features/email-support/data-protection"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-300 hover:text-brand-200"
+            >
+              Explore the Data Protection Demo <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Capabilities */}
       <section className="border-t border-slate-800/70 bg-slate-950">

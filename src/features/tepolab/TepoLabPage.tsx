@@ -9,7 +9,7 @@ import { compareExperiment, experiments } from './experiments';
 import './tepolab.css';
 
 const title = 'TepoLab | Agent Change Intelligence | MarcheAgents';
-const description = 'Track agent changes, compare reproducible experiments and discover what to optimise next. Explore the TepoLab Product Preview from MarcheAgents.';
+const description = 'Track agent changes, compare reproducible experiments and discover what to optimise next with TepoLab from MarcheAgents.';
 const canonical = 'https://marcheagents.com/tepolab';
 
 const problems = [
@@ -93,12 +93,12 @@ export function TepoLabPage() {
         <div className="tepo-container">
           <div className="tepo-hero-grid">
             <div className="tepo-intro">
-              <div className="tepo-brand"><FlaskConical aria-hidden /> TepoLab <span className="tepo-tag">Product Preview</span></div>
+              <div className="tepo-brand"><FlaskConical aria-hidden /> TepoLab</div>
               <p className="tepo-position">Agent Change Intelligence &amp; Continuous Optimisation</p>
               <h1 id="tepo-title">Every change measured. <span>Every improvement understood.</span></h1>
               <p className="tepo-lede">Track engineering changes, run reproducible experiments, measure their impact, and discover what to optimise next.</p>
               <div className="tepo-actions">
-                <a className="tepo-button" href="#experiment-lab">Explore Product Preview <ArrowDown aria-hidden /></a>
+                <a className="tepo-button" href="#experiment-lab">Explore Experiment Lab <ArrowDown aria-hidden /></a>
                 <a className="tepo-button tepo-secondary" href="#how-it-works">How It Works</a>
               </div>
             </div>

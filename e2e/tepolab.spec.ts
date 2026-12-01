@@ -7,6 +7,7 @@ test('opens and refreshes the public preview and follows its calls to action', a
   const response = await page.goto('/tepolab');
   expect(response?.status()).toBe(200);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Every change measured. Every improvement understood.');
+  await expect(page.getByText(/product preview/i)).toHaveCount(0);
   await expect(page).toHaveTitle('TepoLab | Agent Change Intelligence | MarcheAgents');
   await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', 'https://marcheagents.com/tepolab');
   await expect(page.locator('head meta[property="og:title"]')).toHaveAttribute('content', /TepoLab/);
@@ -15,7 +16,7 @@ test('opens and refreshes the public preview and follows its calls to action', a
   await page.getByRole('link', { name: 'How It Works' }).click();
   await expect(page).toHaveURL(/#how-it-works$/);
   await expect(page.getByRole('heading', { name: 'How TepoLab works' })).toBeFocused();
-  await page.getByRole('link', { name: 'Explore Product Preview' }).click();
+  await page.getByRole('link', { name: 'Explore Experiment Lab' }).click();
   await expect(page).toHaveURL(/#experiment-lab$/);
   await expect(page.getByRole('heading', { name: 'Interactive Experiment Lab' })).toBeFocused();
   await expect(page.getByText('These capabilities are planned and are not implemented in this preview.')).toBeVisible();
@@ -24,7 +25,7 @@ test('opens and refreshes the public preview and follows its calls to action', a
   await expect(page).toHaveURL(/\/contact$/);
   await expect(page.locator('main form')).toBeVisible();
   await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', 'https://marcheagents.com/');
-  await expect(page).toHaveTitle(/^MarcheAgents/);
+  await expect(page).toHaveTitle('Email Automation & AI Customer Agent Australia | MarcheAgent');
   expect(errors).toEqual([]);
 });
 
@@ -67,6 +68,7 @@ test('updates each scenario, chart and report via native keyboard and pointer co
 
 test('links the homepage products and preserves the existing demo navigation', async ({ page, isMobile }) => {
   await page.goto('/');
+  await expect(page.getByText(/product preview/i)).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Open Agent Ops Board' })).toHaveAttribute('href', '/app/agent-ops');
   await page.getByRole('link', { name: 'Explore TepoLab' }).click();
   await expect(page).toHaveURL(/\/tepolab$/);

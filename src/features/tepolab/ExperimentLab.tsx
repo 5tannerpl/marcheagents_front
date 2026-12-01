@@ -13,7 +13,7 @@ export function ExperimentLab() {
         <span className="tepo-tag">Simulation</span>
       </header>
       <div className="tepo-console-body">
-        <p className="tepo-notice">Interactive Product Preview &mdash; Illustrative experiment data. This demonstration does not execute a live AI agent.</p>
+        <p className="tepo-notice">Illustrative experiment data. This demonstration does not execute a live AI agent.</p>
         <fieldset className="tepo-scenarios">
           <legend>Select a change scenario</legend>
           <div className="tepo-options">

@@ -4,7 +4,11 @@ test('landing page shows MarcheAgents branding and demo CTA', async ({
   page,
 }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle(/MarcheAgents/);
+  await expect(page).toHaveTitle('Email Automation & AI Customer Agent Australia | MarcheAgent');
+  await expect(page.locator('head meta[name="description"]')).toHaveAttribute(
+    'content',
+    'Automate inbox triage and client replies with MarcheAgent. Enterprise email automation, AI email agents, and 24/7 customer agents for Australian businesses',
+  );
   await expect(
     page.getByRole('heading', { level: 1 }),
   ).toContainText('Already One Step Ahead');
@@ -25,10 +29,30 @@ test('landing page shows MarcheAgents branding and demo CTA', async ({
   await expect(page).toHaveURL(/\/features\/email-support\/demo/);
 });
 
-test('catalog shows email agent available and placeholders coming soon', async ({
+test('homepage describes email workflows and links Australian privacy content to the demo', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText(/From incoming client threads/)).toContainText('Sydney, Melbourne, Brisbane');
+  const workflows = page.getByRole('region', { name: 'Email Automation for Customer Operations' });
+  await expect(workflows.getByRole('heading', { level: 3 })).toHaveText([
+    'Intelligent Email Automation', 'AI Email Agent', 'AI Customer Agent',
+  ]);
+  const privacy = page.getByRole('region', { name: 'Built for Australian Enterprise Workflows' });
+  await expect(privacy).toContainText('Australian Privacy Principles (APPs)');
+  await privacy.getByRole('link', { name: 'Explore the Data Protection Demo' }).click();
+  await expect(page).toHaveURL(/\/features\/email-support\/data-protection$/);
+});
+
+test('navigation links to the email demo through the agent catalog', async ({
   page,
+  isMobile,
 }) => {
-  await page.goto('/features');
+  await page.goto('/');
+  if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click();
+  const nav = page.getByRole('navigation', { name: isMobile ? 'Mobile' : 'Main' });
+  await expect(nav.getByRole('link')).toHaveText([
+    'Home', 'TepoLab', 'Agent Catalog', 'Data Protection', 'Agent OPS Demo', 'Contact Us',
+  ]);
+  await nav.getByRole('link', { name: 'Agent Catalog' }).click();
   const emailCard = page.getByTestId('feature-card-email-support');
   await expect(emailCard.getByText('Available')).toBeVisible();
   await expect(page.getByText('Coming Soon').first()).toBeVisible();
@@ -36,6 +60,8 @@ test('catalog shows email agent available and placeholders coming soon', async (
   await expect(
     page.getByTestId('feature-card-coming-soon-1').getByRole('link'),
   ).toHaveCount(0);
+  await emailCard.getByRole('link', { name: 'Try Demo' }).click();
+  await expect(page).toHaveURL(/\/features\/email-support\/demo(?:\?|$)/);
 });
 
 test('five-step demo walkthrough with identity switching', async ({ page }) => {
