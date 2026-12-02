@@ -38,7 +38,7 @@ const agentWorkflows = [
   {
     icon: CalendarDays,
     title: "Healthcare Rostering Agent",
-    status: "In development",
+    status: "Available",
     description:
       "Planned capabilities include matching qualified staff to shifts, finding cover for last-minute absences and managing shift swaps. Rostering teams would review suggested allocations and fatigue or award-rule flags before publishing a roster.",
   },
@@ -95,9 +95,8 @@ export function LandingPage() {
             </p>
             <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-balance sm:text-6xl">
               <span className="block text-brand-400 drop-shadow-[0_0_25px_rgba(56,189,248,0.35)]">
-                AI Email Agents &amp; Customer Agents
-              </span>{" "}
-              <span className="block text-white">and Healthcare Rostering AI</span>
+                AI Email Agent &amp; Healthcare Rostering Agent
+              </span>
             </h1>
             <h2 className="mt-6 text-xl font-semibold text-slate-200 sm:text-2xl">
               From busy client inboxes to complex clinical shift schedules
@@ -110,8 +109,8 @@ export function LandingPage() {
               </strong>{" "}
               helps classify enquiries, connect related project threads and
               prepare replies for review. Our Healthcare Rostering Agent is in
-              development to help care teams allocate shifts and find cover
-              when staff are unavailable.
+              development to help care teams allocate shifts and find cover when
+              staff are unavailable.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
               <Link
@@ -122,7 +121,7 @@ export function LandingPage() {
                 Email Support Agent · Interactive Demo
               </Link>
               <Link
-                to="/features/email-support"
+                to="https://marcheagents.com/features"
                 className="text-base font-semibold text-white hover:text-brand-300"
               >
                 See How It Works
@@ -145,25 +144,27 @@ export function LandingPage() {
             scheduling, with people in control of final decisions.
           </p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {agentWorkflows.map(({ icon: Icon, title, description, status }) => (
-              <article
-                key={title}
-                className="rounded-xl border border-slate-800 bg-slate-900/60 p-6"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Icon className="h-6 w-6 text-brand-300" aria-hidden />
-                  {status && (
-                    <span className="rounded-full border border-brand-700/50 px-2.5 py-0.5 text-xs font-medium text-brand-200">
-                      {status}
-                    </span>
-                  )}
-                </div>
-                <h3 className="mt-3 font-semibold text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  {description}
-                </p>
-              </article>
-            ))}
+            {agentWorkflows.map(
+              ({ icon: Icon, title, description, status }) => (
+                <article
+                  key={title}
+                  className="rounded-xl border border-slate-800 bg-slate-900/60 p-6"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Icon className="h-6 w-6 text-brand-300" aria-hidden />
+                    {status && (
+                      <span className="rounded-full border border-brand-700/50 px-2.5 py-0.5 text-xs font-medium text-brand-200">
+                        {status}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="mt-3 font-semibold text-white">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                    {description}
+                  </p>
+                </article>
+              ),
+            )}
           </div>
         </div>
       </section>
@@ -285,8 +286,8 @@ export function LandingPage() {
             </p>
             <p className="mt-3 max-w-3xl leading-relaxed text-slate-300">
               For healthcare rostering, employers remain responsible for
-              assessing applicable Fair Work obligations and awards, such as
-              the SCHADS Award where it applies, and approving final rosters.
+              assessing applicable Fair Work obligations and awards, such as the
+              SCHADS Award where it applies, and approving final rosters.
             </p>
             <Link
               to="/features/email-support/data-protection"

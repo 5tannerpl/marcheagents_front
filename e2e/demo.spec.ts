@@ -29,6 +29,13 @@ test('landing page shows MarcheAgents branding and demo CTA', async ({
   await expect(page).toHaveURL(/\/features\/email-support\/demo/);
 });
 
+test('See How It Works links to the Agent Catalog', async ({ page }) => {
+  await page.goto('/');
+  await expect(
+    page.getByRole('link', { name: 'See How It Works', exact: true }),
+  ).toHaveAttribute('href', 'https://marcheagents.com/features');
+});
+
 test('homepage describes email and healthcare workflows and links Australian privacy content to the demo', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByText('Enterprise AI Agent Platform | Built for Australian Operations')).toBeVisible();
