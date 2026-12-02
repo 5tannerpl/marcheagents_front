@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('landing page shows MarcheAgents branding and demo CTA', async ({
+test('landing page shows the updated MarcheAgent hero and featured agent', async ({
   page,
 }) => {
   await page.goto('/');
@@ -11,8 +11,10 @@ test('landing page shows MarcheAgents branding and demo CTA', async ({
   );
   await expect(
     page.getByRole('heading', { level: 1 }),
-  ).toHaveText('AI Email Agents & Customer Agents and Healthcare Rostering AI');
-  // "Explore Agent Demos" CTA was removed; the demo link is now primary
+  ).toHaveText('Email Automation, Customer Agents & Healthcare Rostering AI');
+  await expect(page.getByText('Enterprise AI Agent Platform | Built for Australian Operations')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: /from busy client inboxes to complex clinical shift schedules/i })).toBeVisible();
+  await expect(page.getByText(/uses fictional data, does not update live rosters and does not send SMS or email/i)).toBeVisible();
   await expect(
     page.getByRole('link', { name: /explore agent demos/i }),
   ).toHaveCount(0);
@@ -24,7 +26,8 @@ test('landing page shows MarcheAgents branding and demo CTA', async ({
     headings.indexOf('Platform Capabilities'),
   );
   await page
-    .getByRole('link', { name: /email support agent · interactive demo/i })
+    .getByTestId('feature-card-email-support')
+    .getByRole('link', { name: 'Try Demo' })
     .click();
   await expect(page).toHaveURL(/\/features\/email-support\/demo/);
 });

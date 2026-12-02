@@ -95,31 +95,36 @@ export function LandingPage() {
             </p>
             <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-balance sm:text-6xl">
               <span className="block text-brand-400 drop-shadow-[0_0_25px_rgba(56,189,248,0.35)]">
-                AI Email Agent &amp; Healthcare Rostering Agent
+                Email Automation, Customer Agents &amp; Healthcare Rostering AI
               </span>
             </h1>
             <h2 className="mt-6 text-xl font-semibold text-slate-200 sm:text-2xl">
-              From busy client inboxes to complex clinical shift schedules
+              From busy client inboxes to complex clinical shift schedules&mdash;MarcheAgent
+              helps Australian teams handle customer enquiries and coordinate
+              last-minute shift coverage.
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">
-              MarcheAgent brings specialised AI agents to Australian operations.
-              Our{" "}
+              MarcheAgent builds specialised AI agents for Australian businesses
+              and care providers. Our{" "}
               <strong className="font-semibold text-brand-300">
                 email automation
               </strong>{" "}
-              helps classify enquiries, connect related project threads and
-              prepare replies for review. Our Healthcare Rostering Agent is in
-              development to help care teams allocate shifts and find cover when
-              staff are unavailable.
+              and{" "}
+              <strong className="font-semibold text-brand-300">
+                customer agents
+              </strong>{" "}
+              classify incoming enquiries, connect related project threads and
+              prepare replies for human review. Explore how the{" "}
+              <strong className="font-semibold text-brand-300">
+                Healthcare Rostering Agent
+              </strong>{" "}
+              handles last-minute sick leave by matching eligible staff, checking
+              rest periods and roster conflicts, and preparing notifications
+              after coordinator approval. The interactive workflow uses
+              fictional data, does not update live rosters and does not send
+              SMS or email.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
-              <Link
-                to="/features/email-support/demo"
-                className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-6 py-3 text-base font-semibold text-white hover:bg-brand-500"
-              >
-                <Mail className="h-5 w-5" aria-hidden />
-                Email Support Agent · Interactive Demo
-              </Link>
               <Link
                 to="https://marcheagents.com/features"
                 className="text-base font-semibold text-white hover:text-brand-300"
