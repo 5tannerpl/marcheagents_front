@@ -2,16 +2,18 @@ export interface AgentFeatureDefinition {
   id: string; // stable slug: email-support
   title: string;
   shortDescription: string;
-  category: 'customer-ops' | 'compliance' | 'operations' | 'other';
+  category: 'customer-ops' | 'compliance' | 'operations' | 'workforce-coordination' | 'other';
+  industry?: string;
+  primaryActionLabel?: string;
   icon: string;
   publicRoute: string; // /features/email-support/demo
   liveRoute?: string; // /app/features/email-support
   status: 'available' | 'coming-soon' | 'disabled';
-  capabilities: Array<
-    'explainable' | 'auditable' | 'permission-aware' | 'human-review'
-  >;
+  capabilities: string[];
   demoScenarioIds: string[];
 }
+
+export const healthcareRosteringRoute = '/app/healthcare-rostering';
 
 /**
  * Static feature registry (Phase 0/1). Display only — it carries no security
@@ -35,6 +37,26 @@ export const featureRegistry: AgentFeatureDefinition[] = [
       'human-review',
     ],
     demoScenarioIds: ['abc-multiproject-001'],
+  },
+  {
+    id: 'healthcare-rostering',
+    title: 'Healthcare Rostering Agent',
+    shortDescription:
+      'Automate last-minute staff replacement workflows, from sick leave notification to eligible staff matching, response tracking and coordinator approval.',
+    industry: 'Healthcare',
+    category: 'workforce-coordination',
+    icon: 'calendar-clock',
+    publicRoute: healthcareRosteringRoute,
+    primaryActionLabel: 'Explore Agent',
+    status: 'available',
+    capabilities: [
+      'Sick Leave Replacement',
+      'Staff Matching',
+      'Eligibility Validation',
+      'Response Tracking',
+      'Human Approval',
+    ],
+    demoScenarioIds: [],
   },
   {
     id: 'coming-soon-1',

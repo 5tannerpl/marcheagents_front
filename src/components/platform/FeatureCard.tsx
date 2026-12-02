@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Mail, Sparkles } from 'lucide-react';
+import { ArrowRight, CalendarClock, Mail, Sparkles } from 'lucide-react';
 import type { AgentFeatureDefinition } from '../../features/registry';
 
 const capabilityLabels: Record<string, string> = {
@@ -9,13 +9,18 @@ const capabilityLabels: Record<string, string> = {
   'human-review': 'Human-in-the-Loop',
 };
 
+const featureIcons = { mail: Mail, 'calendar-clock': CalendarClock } as const;
+
 interface FeatureCardProps {
   feature: AgentFeatureDefinition;
 }
 
 export function FeatureCard({ feature }: FeatureCardProps) {
   const available = feature.status === 'available';
-  const Icon = feature.icon === 'mail' ? Mail : Sparkles;
+  const Icon = feature.icon === 'mail' || feature.icon === 'calendar-clock'
+    ? featureIcons[feature.icon]
+    : Sparkles;
+  const categoryLabel = feature.category === 'workforce-coordination' ? 'Workforce Coordination' : undefined;
 
   return (
     <article
@@ -52,6 +57,11 @@ export function FeatureCard({ feature }: FeatureCardProps) {
       >
         {feature.title}
       </h3>
+      {feature.industry && (
+        <p className="mt-1 text-xs font-medium text-brand-300">
+          {[feature.industry, categoryLabel].filter(Boolean).join(' / ')}
+        </p>
+      )}
       <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">
         {feature.shortDescription}
       </p>
@@ -70,7 +80,14 @@ export function FeatureCard({ feature }: FeatureCardProps) {
       )}
 
       <div className="mt-5">
-        {available ? (
+        {available && feature.primaryActionLabel ? (
+          <Link
+            to={feature.publicRoute}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300"
+          >
+            {feature.primaryActionLabel} <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        ) : available ? (
           <div className="flex flex-wrap gap-3">
             <Link
               to={`/features/${feature.id}`}

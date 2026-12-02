@@ -23,7 +23,8 @@ story)** — see
 | Route | Purpose |
 |---|---|
 | `/` | MarcheAgents landing: platform positioning, capabilities, featured agent |
-| `/features` | Agent Feature Catalog (only Email Support Agent is Available) |
+| `/features` | Agent Feature Catalog, including Email Support and Healthcare Rostering |
+| `/app/healthcare-rostering` | Browser-only sick leave replacement workflow with fictional workforce data |
 | `/features/email-support` | Email Support Agent overview + Try Demo CTA |
 | `/features/email-support/demo` | Five-step interactive demo (synthetic data) |
 | `/features/email-support/data-protection` | Data Protection: 10 simulated scenarios, run individually |

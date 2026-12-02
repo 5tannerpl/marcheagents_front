@@ -8,6 +8,7 @@ import { DataProtectionPage } from '../pages/DataProtectionPage';
 import { LiveWorkspacePage } from '../pages/LiveWorkspacePage';
 import { ContactPage } from '../pages/ContactPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
+import { healthcareRosteringRoute } from '../features/registry';
 
 export const router = createBrowserRouter([
   {
@@ -23,6 +24,10 @@ export const router = createBrowserRouter([
         },
       },
       { path: 'features', element: <FeatureCatalogPage /> },
+      {
+        path: 'features/healthcare-rostering',
+        element: <Navigate to={healthcareRosteringRoute} replace />,
+      },
       { path: 'features/:featureId', element: <FeatureOverviewPage /> },
       { path: 'features/email-support/demo', element: <PublicDemoPage /> },
       {
@@ -30,6 +35,13 @@ export const router = createBrowserRouter([
         element: <DataProtectionPage />,
       },
       { path: 'app/features/email-support', element: <LiveWorkspacePage /> },
+      {
+        path: healthcareRosteringRoute,
+        lazy: async () => {
+          const { HealthcareRosteringPage } = await import('../features/healthcare-rostering/HealthcareRosteringPage');
+          return { Component: HealthcareRosteringPage };
+        },
+      },
       {
         path: 'app/agent-ops',
         lazy: async () => {
