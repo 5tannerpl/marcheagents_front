@@ -4,14 +4,14 @@ test('landing page shows MarcheAgents branding and demo CTA', async ({
   page,
 }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Email Automation & AI Customer Agent Australia | MarcheAgent');
+  await expect(page).toHaveTitle('AI Email Automation & Healthcare Rostering | MarcheAgent');
   await expect(page.locator('head meta[name="description"]')).toHaveAttribute(
     'content',
-    'Automate inbox triage and client replies with MarcheAgent. Enterprise email automation, AI email agents, and 24/7 customer agents for Australian businesses',
+    'Enterprise AI agents for Australian businesses. Automate inbox triage and customer support, with clinical shift scheduling in development at MarcheAgent.',
   );
   await expect(
     page.getByRole('heading', { level: 1 }),
-  ).toContainText('Already One Step Ahead');
+  ).toHaveText('AI Email Agents & Customer Agents and Healthcare Rostering AI');
   // "Explore Agent Demos" CTA was removed; the demo link is now primary
   await expect(
     page.getByRole('link', { name: /explore agent demos/i }),
@@ -29,15 +29,18 @@ test('landing page shows MarcheAgents branding and demo CTA', async ({
   await expect(page).toHaveURL(/\/features\/email-support\/demo/);
 });
 
-test('homepage describes email workflows and links Australian privacy content to the demo', async ({ page }) => {
+test('homepage describes email and healthcare workflows and links Australian privacy content to the demo', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText(/From incoming client threads/)).toContainText('Sydney, Melbourne, Brisbane');
-  const workflows = page.getByRole('region', { name: 'Email Automation for Customer Operations' });
+  await expect(page.getByText('Enterprise AI Agent Platform | Built for Australian Operations')).toBeVisible();
+  const workflows = page.getByRole('region', { name: 'Email Automation, Customer Support & Healthcare Rostering' });
   await expect(workflows.getByRole('heading', { level: 3 })).toHaveText([
-    'Intelligent Email Automation', 'AI Email Agent', 'AI Customer Agent',
+    'Intelligent Email Automation', 'AI Email Agent', 'AI Customer Agent', 'Healthcare Rostering Agent',
   ]);
-  const privacy = page.getByRole('region', { name: 'Built for Australian Enterprise Workflows' });
+  const rostering = workflows.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Healthcare Rostering Agent' }) });
+  await expect(rostering).toContainText('In development');
+  const privacy = page.getByRole('region', { name: 'Built for Australian Enterprise & Healthcare Workflows' });
   await expect(privacy).toContainText('Australian Privacy Principles (APPs)');
+  await expect(privacy).toContainText('SCHADS Award where it applies');
   await privacy.getByRole('link', { name: 'Explore the Data Protection Demo' }).click();
   await expect(page).toHaveURL(/\/features\/email-support\/data-protection$/);
 });

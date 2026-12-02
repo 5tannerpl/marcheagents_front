@@ -25,7 +25,7 @@ test('opens and refreshes the public preview and follows its calls to action', a
   await expect(page).toHaveURL(/\/contact$/);
   await expect(page.locator('main form')).toBeVisible();
   await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', 'https://marcheagents.com/');
-  await expect(page).toHaveTitle('Email Automation & AI Customer Agent Australia | MarcheAgent');
+  await expect(page).toHaveTitle('AI Email Automation & Healthcare Rostering | MarcheAgent');
   expect(errors).toEqual([]);
 });
 
